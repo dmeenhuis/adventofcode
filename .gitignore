@@ -1,4 +1,43 @@
-.bsp
-.metals
 .scala-build
 .vscode
+
+# Scala
+**/target
+*.class
+*.log
+
+# SBT
+dist/*
+target/
+lib_managed/
+src_managed/
+project/boot/
+project/plugins/project/
+project/local-plugins.sbt
+project/.bloop/
+.history
+.ensime
+.ensime_cache/
+.sbt-scripted/
+local.sbt
+
+# Metals
+.bloop/
+.metals/
+metals.sbt
+
+# Bloop
+.bsp
+
+# IDEA
+.idea
+.idea_modules
+/.worksheet/
+*.iml
+
+# Env (SESSION and EMAIL for downloading puzzle inputs)
+.env
+
+# AoC puzzle inputs
+*.input
+
