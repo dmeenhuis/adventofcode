@@ -11,8 +11,7 @@ object Main extends App:
 
   def isWithinBounds(pos: Pos) = pos.x >= 0 && pos.y >= 0 && pos.x < input(0).size && pos.y < input.size
   def getSurroundingPositions(pos: Pos) = Vector((pos.x - 1, pos.y), (pos.x + 1, pos.y), (pos.x, pos.y - 1), (pos.x, pos.y + 1))
-    .map((x, y) => allPositions.find(p => p.x == x && p.y == y))
-    .flatten
+    .flatMap((x, y) => allPositions.find(p => p.x == x && p.y == y))
     .filter(isWithinBounds)
 
   def findTrailHeadSummits(trailheads: Vector[Pos]): Map[Pos, Vector[Pos]] = {
