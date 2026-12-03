@@ -13,6 +13,7 @@ lazy val root =
     .aggregate(
       aoc2023,
       aoc2024,
+      aoc2026,
       utilities
     )
 
@@ -26,6 +27,13 @@ lazy val aoc2023 =
 lazy val aoc2024 =
   project
     .in(file("2024"))
+    .dependsOn(utilities)
+    .settings(Settings.common ++ Settings.imports)
+    .settings(libraryDependencies ++= Dependencies.common ++ Dependencies.test)
+
+lazy val aoc2026 =
+  project
+    .in(file("2026"))
     .dependsOn(utilities)
     .settings(Settings.common ++ Settings.imports)
     .settings(libraryDependencies ++= Dependencies.common ++ Dependencies.test)
