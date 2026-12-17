@@ -38,6 +38,10 @@ object Grid:
         x <- y.lift(x)
       yield x
 
+    def findAll(p: A => Boolean): Iterator[A] =
+      iterate
+        .dropWhile(a => !p(a))
+
     def find(p: A => Boolean): Option[A] =
       iterate
         .dropWhile(a => !p(a))
@@ -100,6 +104,34 @@ object Grid:
 
     def rotateClockwise: Grid[A] =
       self.transpose.map(_.reverse)
+
+    def shift(dx: Int, dy: Int): Grid[A] =
+      if self.isEmpty || self(0).isEmpty then self
+      else
+        val height = self.length
+        val width  = self(0).length
+        Vector.tabulate(height, width): (y, x) =>
+          self(Math.floorMod(y - dy, height))(Math.floorMod(x - dx, width))
+
+    // Rotates so that the direction (dx, dy) points along +x, scaling the grid by |(dx, dy)| to stay on integer cells.
+    def rotate(dx: Int, dy: Int)(empty: => A): Grid[A] =
+      if self.isEmpty || self(0).isEmpty || (dx == 0 && dy == 0) then self
+      else
+        val height = self.length
+        val width  = self(0).length
+
+        def transform(x: Int, y: Int): (Int, Int) = (dx * x + dy * y, dx * y - dy * x)
+
+        val corners = for x <- Seq(0, width - 1); y <- Seq(0, height - 1) yield transform(x, y)
+        val minX    = corners.map(_._1).min
+        val minY    = corners.map(_._2).min
+        val maxX    = corners.map(_._1).max
+        val maxY    = corners.map(_._2).max
+
+        self.iterateWithIndex.foldLeft(Grid.fill(maxX - minX + 1, maxY - minY + 1)(empty)):
+          case (grid, (x, y, a)) =>
+            val (nx, ny) = transform(x, y)
+            grid.set(nx - minX, ny - minY)(a)
 
     def asString: String =
       self.map(_.mkString(" ")).mkString("\n", "\n", "\n")
