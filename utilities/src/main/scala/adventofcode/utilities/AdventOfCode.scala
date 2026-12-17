@@ -88,20 +88,19 @@ object AdventOfCode:
         file
 
     private def answer[A](part: Int)(a: => A): Unit =
-      val startTime: Long =
-        System.currentTimeMillis
+      val startTime: Long = System.nanoTime
+      val result: A       = a
+      val elapsedMs: Long = (System.nanoTime - startTime) / 1_000_000
 
-      val envs: List[String] = List(
-        s"${Console.YELLOW} ${Env.fromOrdinal(getEnv.ordinal)} ${Console.RESET}",
-        s"${Console.GREEN} ${Env.fromOrdinal(getEnv.ordinal)} ${Console.RESET}"
-      )
+      if result != "unused" then
+        val envs: List[String] = List(
+          s"${Console.YELLOW} $getEnv ${Console.RESET}",
+          s"${Console.GREEN} $getEnv ${Console.RESET}"
+        )
 
-      println:
-        s"${envs(getEnv.ordinal)} The answer to $year day $day part $part is: " +
-          s"${Console.BLUE}${a.toString}${Console.RESET} [${
-              System.currentTimeMillis -
-                startTime
-            }ms]"
+        println:
+          s"${envs(getEnv.ordinal)} The answer to $year day $day part $part is: " +
+            s"${Console.BLUE}$result${Console.RESET} [${elapsedMs}ms]"
 
     def pt1: Any
 
@@ -109,4 +108,4 @@ object AdventOfCode:
 
     def main(args: Array[String]): Unit =
       answer(1)(pt1)
-      if pt2 != "unused" then answer(2)(pt2)
+      answer(2)(pt2)
