@@ -33,16 +33,18 @@ object Operation:
     case other                           => sys.error(s"Unknown button: $other")
 
 object Day05 extends AdventOfCode(Prod):
-  private val buttonInput: String = input.linesIterator.toVector.head
-  private val buttons = buttonInput.split(' ').map { case s"[$btn]" => Operation.fromString(btn) }.toVector
-
+  private val buttons = input.linesIterator.toVector.head.split(' ').map { case s"[$btn]" => Operation.fromString(btn) }.toVector
   private val MaxValue = 10_000L
 
   private def press(vals: Set[Long]): Set[Long] =
-    for v <- vals; b <- buttons; n = b(v) if n < MaxValue yield n
+    for {
+      value <- vals
+      btn <- buttons
+      newValue = btn(value)
+      if newValue < MaxValue
+    } yield newValue
 
-  override lazy val pt1: Long =
-    Iterator.iterate(Set(0L))(press).slice(1, 4).reduce(_ ++ _).sum
+  override lazy val pt1: Long = Iterator.iterate(Set(0L))(press).slice(1, 4).reduce(_ ++ _).sum
 
   override lazy val pt2: Long =
     Iterator
